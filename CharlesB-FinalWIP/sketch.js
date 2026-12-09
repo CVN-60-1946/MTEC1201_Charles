@@ -109,7 +109,7 @@ function draw() {
   text("Railway Disaster Index", width / 2, 65);
 
   fill(255); //The Left most Box: This shall include the cause of the accident, and the cost of the damages if listed, not shown yet.
-  rect(5, 200, 250)
+  rect(5, 200, 250);
   fill(0);
   textSize(25);
   text("Causes & Costs", 125, 225);
@@ -118,7 +118,7 @@ function draw() {
   rect(745, 200, 250);
   fill(0);
   textSize(25);
-  text("Deaths & Severity", 875, 225)
+  text("Deaths & Severity", 875, 225);
 
 
   // instructions, only while B is held
