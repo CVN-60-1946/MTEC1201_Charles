@@ -83,7 +83,7 @@ function draw() {
         
     bob = sin(millis() / 600) * 8;
     
-    //this seems a little hard, but let me explain it:
+    //^this seems a little hard, but let me break it down barney style:
     //millis() gives increasing numbers (in milliseconds, obvi) since the project was opened and went live,
     //600 controls the speed by dividing the increasing number by.. well, 600,
     //sine takes the number given by millis() / 600 and turns it into an endless and smooth wave,
