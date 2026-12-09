@@ -88,10 +88,9 @@ function draw() {
     //600 controls the speed by dividing the increasing number by.. well, 600,
     //sine takes the number given by millis() / 600 and turns it into an endless and smooth wave,
     //and 8 sets the distance via pixels, in this case: -8 and +8 pixels.
+    //Cosine works too but tangent kinda breaks it by shooting it downwards then reseting it, funny for a meme but pointless otherwise.
+    //without sin or cos, the image would just slowly drop until it hit the bottom of the image and reset back to it's og position eventually.
     
-    
-    //Cosine works too but tangent breaks it by shooting it downwards then reseting it, funny for a meme but pointless otherwise.
-    //without sin or cos, the image would just slowly drop until it hit the bottom of the image and reset back to it's og position.
     cursor(overFolder() ? HAND : ARROW); //Sets the cursor from an arrow to a hand when passing over the hitbox
 
     if (showingFolder)
