@@ -30,11 +30,12 @@ async function setup()
     folder = await loadImage("assets/placeholder_folder.png"); //might get rid of this tbh
     pictures[0] = await loadImage("assets/K4_derailed.png"); //This and the "first" image are placeholders that will be replaced by other derailments
     pictures[1] = await loadImage("assets/K4_Flooded.png");
+
     pictures[2] = await loadImage("assets/Big_Bayou.png");  //NUTSHELL: An Amtrak passenger train was delayed and a tugboat pushing a barge accidentally hit the Big Bayou canot swingbridge and bent the tracks, causing the train to derail.
     pictures[3] = await loadImage("assets/Hinton_Collision.png"); //NUTSHELL: A Canadian National overran a red signal and head on collided with a VIA Rail passenger train.
     pictures[4] = await loadImage("assets/Amagasaki_Derail.png"); //NUTSHELL: A Japanese passenger train was running a few minutes late when it oversped on a curve and collided into an apartment complex.
     pictures[5] = await loadImage("assets/Washington_DC_Collision.png"); //NUTSHELL: An AI Controlled metro rear-ended a human controlled metro due to a technical bug.
-    pictures[6] = await loadImage("assets/Chase_Maryland.png");
+    pictures[6] = await loadImage("assets/Chase_Maryland.png"); //NUTSHELL: An Amtrak passenger train rear-ended ConRail locomotives at high speed because the ConRail crew were stoned on marijuana.
     desk = await loadImage("assets/Workdesk.png");
     textSize(20);
 
@@ -94,14 +95,13 @@ function draw() {
 
     if (showingFolder)
     {
-        image(folder, width / 2, height / 2 + bob);
+        image(folder, width / 2, height / 2 + bob); //If showing the folder, divide it's width by 2, divide its height by 2 and then add bobbing.
     }
     else
     {
-        drawScaled(pictures[next], width / 2 + slideOffset, height / 2 + bob);
+        drawScaled(pictures[next], width / 2 + slideOffset, height / 2 + bob); //otherwise, draw the scaled image, divide its width by 2 and add 0, divide it's height by 2 and then add bobbing.
     }
 
-    // small hint, always visible
   fill(255);
   textSize(16);
   text("Hold B for instructions", width / 2, height - 20);
@@ -166,7 +166,7 @@ function overFolder() //Hitbox function, we've done this before.
   else if (!manualPending)
     {
         manualPending = true;
-        nextChange = millis() + slideTime;
+        nextChange = millis() + slideTime; //nextChange is equal to millis() + 400.
     }
 
 function mousePressed() {
@@ -237,13 +237,15 @@ function keyReleased() {
     }
 }
 
-function drawScaled(img, x, y) //the "Image scaler" system from a War on the Sea project, the notes below are what I Understand from it.
+//the "Image scaler" system from a War on the Sea project called "The Battle for the Medditerranian" where the modder used a simiar system for their icons in game(since discontinued because he lost passion for it).
+//the notes below are what I Understand from it.
+function drawScaled(img, x, y) //drawScaled is a custom variable that I used for the images and the bobbing.
 {
     let maxW = width * 0.5;    //the biggest allowed width is half the canvas on the x axis (500)
     let maxH = height * 0.5;   //the biggest allowed height is half the canvas on the y axis (300)
 
     //this is how much to shrink so it fits in the box, the 1 stands for "never enlarge" so that the image doesnt take up the whole screen.
     let s = min(maxW / img.width, maxH / img.height, 1);
-
+    //^ is saying "let s BE the minimum value when comparing these numbers(maximum width divided by image width, and the maximum height divided by image height, and never enlarge)."
     image(img, x, y, img.width * s, img.height * s);
 }
