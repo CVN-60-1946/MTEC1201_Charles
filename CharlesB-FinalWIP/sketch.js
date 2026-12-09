@@ -99,7 +99,7 @@ function draw() {
     //without sin or cos, the image would just slowly drop until it hit the bottom of the image and reset back to it's og position eventually.
     
     cursor(overFolder() ? HAND : ARROW); //Sets the cursor from an arrow to a hand when passing over the hitbox
-
+            // the "?" is basically the evaluator, it checks if the cursor went over the folder, if it did, then turn the arrow into a hand.
     if (showingFolder)
     {
         image(folder, width / 2, height / 2 + bob); //If showing the folder, divide it's width by 2, divide its height by 2 and then add bobbing.
