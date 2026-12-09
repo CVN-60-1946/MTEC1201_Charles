@@ -83,10 +83,10 @@ function draw() {
     let untilChange = nextChange - millis();
     let sinceChange = millis() - lastChange; //millis() - 10,000 since the lastChange is the timer of when the last swap occured
 
-    if ((autoCycle || manualPending) && untilChange < slideTime) //If autocyle and manual pending are true, AND until the change timer is smaller than the slide time then,
-        slideOffset = slideDirection * (1 - untilChange / slideTime) * width;  // "Zero = 1 times (1 minus Untiil Change divided by 400) times the width"
+    if ((autoCycle || manualPending) && untilChange < slideTime) //If autocyle and manual pending are true, AND until the change timer is less than the slide time then..
+        slideOffset = slideDirection * (1 - untilChange / slideTime) * width;  // "Zero will equal 1, times (1 minus Untiil Change divided by 400) times the width"
     else if (sinceChange < slideTime) //otherwise (if since change is less than slide time), then..
-        slideOffset = inDirection * (1 - sinceChange / slideTime) * width;     // "Zero = 1 times (1 minuts sinceChange divided by 400) times width"
+        slideOffset = inDirection * (1 - sinceChange / slideTime) * width;     // "Zero will equal 1 times (1 minuts sinceChange divided by 400) times width"
         
     bob = sin(millis() / 900) * 4;
     
