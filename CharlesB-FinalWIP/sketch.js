@@ -5,7 +5,7 @@ let showingFolder = true; // true = shows the placeholder folder png, false = sh
 let next = 0; // which picture will pull up on the next click.
 let openSound; //the sound of the opening of the file
 let closeSound; //the sound of the closing of the file
-let K4sounds = [];  //random K4 sounds
+
 let steam;  //steam looping sounds
 let steamStarted = false;
 let autoCycle = false;   // shift toggles this
@@ -13,7 +13,7 @@ let nextChange = 0;      // when the auto-cycle should switch pictures
 let slideTime = 400;       // how long each slide takes (milliseconds)
 let slideDirection = 1;    // side the picture will leave toward: 1 = right, -1 = left
 let inDirection = -1;      // side the new picture enters from
-let lastChange = -10000;   // when the last swap happened
+let lastChange = -10000;   // timer of when the last swap happened
 let desk; //The WorkDesk
 let showInstructions = false;
 
@@ -42,9 +42,9 @@ async function setup()
     closeSound = new Audio("assets/folder_close.mp3"); 
     //obtained audio from here: https://pixabay.com/sound-effects/search/page-turn/
 
-    steam = new Audio("assets/steam_hiss.mp3");
+    steam = new Audio("assets/steam_hiss.mp3"); //Might get rid of this since it doesn't fit anymore
     steam.loop = true;   // repeats forever
-    steam.volume = 0.3;  // 0 to 1, keeps it in the background
+    steam.volume = 0.2;  // 0 to 1, keeps it in the background
 }
 
 function draw() {
@@ -97,10 +97,10 @@ function draw() {
   textSize(16);
   text("Hold B for instructions", width / 2, height - 20);
 
-  rect(250, height - 72.5, 500, 30); //company name location
+  rect(250, height - 72.5, 500, 30); //company box: This shows the name of the company or companies the accident happened under.
   fill(0);
   textSize(25);
-  text("*Company Name here*", width / 2, height - 50);
+  text("*Company Name here*", width / 2, height - 50); //This will change with each different Image since each accident isn't under the same company.
 
   fill(255);
   rect(250, 40, 500, 35); //Railway Disaster Index nameplate
@@ -108,10 +108,10 @@ function draw() {
   textSize(25);
   text("Railway Disaster Index", width / 2, 65);
 
-  fill(255); //The Left most Box: This shall include the cause of the accident, and the cost of the damages if listed.
+  fill(255); //The Left most Box: This shall include the cause of the accident, and the cost of the damages if listed, not shown yet.
   rect(5, 200, 250)
 
-  fill(255); //The Right most box: Inlcudes the death count and the severity that will be measured out of 10.
+  fill(255); //The Right most box: Inlcudes the death count and the severity that will be measured out of 10, not shown yet.
   rect(745, 200, 250);
 
   // instructions, only while B is held
@@ -122,11 +122,11 @@ function draw() {
 
         fill(255);
         textSize(15);
-        text("Railway Disaster Index\n\nCLICK the folder open a railway disaster\nSPACE = close the picture\nSHIFT = auto-cycle on/off", width / 2, 140);
+        text("Railway Disaster Index\n\nCLICK the folder open a railway disaster\nSPACE to close the picture\nSHIFT to turn auto-cycle on/off", width / 2, 140);
     }
 }
 
-function overFolder() //Hitbox function
+function overFolder() //Hitbox function, we've done this before.
 {
     return showingFolder &&
     mouseX > width / 2 - folder.width / 2 &&
@@ -217,18 +217,12 @@ function keyReleased() {
     }
 }
 
-function playK4(i) //K4 Sounds for the above code
+function drawScaled(img, x, y) //the "Image scaler" system from a War on the Sea project, the notes below are what I Understand from it.
 {
-    K4sounds[i].currentTime = 0;
-    K4sounds[i].play();
-}
+    let maxW = width * 0.5;    //the biggest allowed width is half the canvas on the x axis (500)
+    let maxH = height * 0.5;   //the biggest allowed height is half the canvas on the y axis (300)
 
-function drawScaled(img, x, y) //the "Image scaler" system
-{
-    let maxW = width * 0.5;    // biggest allowed width is half the canvas (500)
-    let maxH = height * 0.5;   // biggest allowed height is half the canvas (300)
-
-    //this is how much to shrink so it fits in the box; the 1 stands for "never enlarge"
+    //this is how much to shrink so it fits in the box, the 1 stands for "never enlarge" so that the image doesnt take up the whole screen.
     let s = min(maxW / img.width, maxH / img.height, 1);
 
     image(img, x, y, img.width * s, img.height * s);
