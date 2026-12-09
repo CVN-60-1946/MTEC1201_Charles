@@ -144,7 +144,7 @@ function draw() {
   // instructions, only while B is held
   if (showInstructions)
     {
-        fill(0, 0, 0, 200);   // dark, slightly see-through box
+        fill(0, 0, 0, 200);   //a dark yet slightly see-through box
         rect(width / 2 - 300, 100, 600, 140, 15);
 
         fill(255);
@@ -170,10 +170,10 @@ function overFolder() //Hitbox function, we've done this before.
             openSound.play();
         }
     }
-  else if (!manualPending)
+  else if (!manualPending) //Otherwise...
     {
-        manualPending = true;
-        nextChange = millis() + slideTime; //nextChange is equal to millis() + 400.
+        manualPending = true; //set manual pending to true and
+        nextChange = millis() + slideTime; //nextChange will now be equal to millis() + 400.
     }
 
 function mousePressed() {
