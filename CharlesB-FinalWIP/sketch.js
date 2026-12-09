@@ -1,0 +1,235 @@
+let folder;
+let pictures = []; //the brackets are like holding cells for the numbers assigned to the pictures, learned that through blind luck and some classic "f'ing around and finding out"
+//^ Best part is that it is super easy to expand
+let showingFolder = true; // true = shows the placeholder folder png, false = show one of the picture's of the K4 in order instead of the folder
+let next = 0; // which picture will pull up on the next click.
+let openSound; //the sound of the opening of the file
+let closeSound; //the sound of the closing of the file
+let K4sounds = [];  //random K4 sounds
+let steam;  //steam looping sounds
+let steamStarted = false;
+let autoCycle = false;   // shift toggles this
+let nextChange = 0;      // when the auto-cycle should switch pictures
+let slideTime = 400;       // how long each slide takes (milliseconds)
+let slideDirection = 1;    // side the picture will leave toward: 1 = right, -1 = left
+let inDirection = -1;      // side the new picture enters from
+let lastChange = -10000;   // when the last swap happened
+let desk; //The WorkDesk
+let showInstructions = false;
+
+let manualPending = false;   // true while a clicked picture is sliding out
+let bob = 0;
+
+
+async function setup()
+{
+    createCanvas(1000, 600);
+    background(105, 105, 105);
+    imageMode(CENTER);
+    textAlign(CENTER);
+    folder = await loadImage("assets/placeholder_folder.png"); //might get rid of this tbh
+    pictures[0] = await loadImage("assets/K4_derailed.png"); //This and the "first" image are placeholders that will be replaced by other derailments
+    pictures[1] = await loadImage("assets/K4_Flooded.png");
+    pictures[2] = await loadImage("assets/Big_Bayou.png");  //NUTSHELL: An Amtrak passenger train was delayed and a tugboat pushing a barge accidentally hit the Big Bayou canot swingbridge and bent the tracks, causing the train to derail.
+    pictures[3] = await loadImage("assets/Hinton_Collision.png"); //NUTSHELL: A Canadian National overran a red signal and head on collided with a VIA Rail passenger train.
+    pictures[4] = await loadImage("assets/Amagasaki_Derail.png"); //NUTSHELL: A Japanese passenger train was running a few minutes late when it oversped on a curve and collided into an apartment complex.
+    pictures[5] = await loadImage("assets/Washington_DC_Collision.png"); //NUTSHELL: An AI Controlled metro rear-ended a human controlled metro due to a technical bug.
+    pictures[6] = await loadImage("assets/Chase_Maryland.png");
+    desk = await loadImage("assets/Workdesk.png");
+    textSize(20);
+
+    openSound = new Audio("assets/page_open.mp3"); //loads the MP3 file from Assets, and ".play()" plays the audio.
+    closeSound = new Audio("assets/folder_close.mp3"); 
+    //obtained audio from here: https://pixabay.com/sound-effects/search/page-turn/
+
+    steam = new Audio("assets/steam_hiss.mp3");
+    steam.loop = true;   // repeats forever
+    steam.volume = 0.3;  // 0 to 1, keeps it in the background
+}
+
+function draw() {
+  image(desk, width / 2, height / 2, width, height);
+  
+    // swap pictures when the timer runs out, or when a click's slide-out finishes
+    if ((autoCycle || manualPending) && millis() > nextChange)
+    {
+        if (manualPending)
+        {
+            next = (next + 1) % pictures.length;   // clicking goes in order
+            manualPending = false;
+        }
+        else
+        {
+            pickNext();                            // auto-cycle stays random
+        }
+
+        openSound.currentTime = 0;
+        openSound.play();
+        inDirection = -slideDirection;
+        slideDirection = random([1, -1]);
+        lastChange = millis();
+        nextChange = millis() + random(2000, 4000);
+    }
+
+    let slideOffset = 0;
+    let untilChange = nextChange - millis();
+    let sinceChange = millis() - lastChange;
+
+    if ((autoCycle || manualPending) && untilChange < slideTime)
+        slideOffset = slideDirection * (1 - untilChange / slideTime) * width;  // sliding out
+    else if (sinceChange < slideTime)
+        slideOffset = inDirection * (1 - sinceChange / slideTime) * width;     // sliding in
+        
+    bob = sin(millis() / 600) * 8;   // gently moves between -8 and +8 pixels
+    cursor(overFolder() ? HAND : ARROW); //Sets the cursor from an arrow to a hand when passing over the hitbox
+
+    if (showingFolder)
+    {
+        image(folder, width / 2, height / 2 + bob);
+    }
+    else
+    {
+        drawScaled(pictures[next], width / 2 + slideOffset, height / 2 + bob);
+    }
+
+    // small hint, always visible
+  fill(255);
+  textSize(16);
+  text("Hold B for instructions", width / 2, height - 20);
+
+  rect(250, height - 72.5, 500, 30); //company name location
+  fill(0);
+  textSize(25);
+  text("*Company Name here*", width / 2, height - 50);
+
+  fill(255);
+  rect(250, 40, 500, 35); //Railway Disaster Index nameplate
+  fill(0);
+  textSize(25);
+  text("Railway Disaster Index", width / 2, 65);
+
+  fill(255); //The Left most Box: This shall include the cause of the accident, and the cost of the damages if listed.
+  rect(5, 200, 250)
+
+  fill(255); //The Right most box: Inlcudes the death count and the severity that will be measured out of 10.
+  rect(745, 200, 250);
+
+  // instructions, only while B is held
+  if (showInstructions)
+    {
+        fill(0, 0, 0, 200);   // dark, slightly see-through box
+        rect(width / 2 - 300, 100, 600, 140, 15);
+
+        fill(255);
+        textSize(15);
+        text("Railway Disaster Index\n\nCLICK the folder open a railway disaster\nSPACE = close the picture\nSHIFT = auto-cycle on/off", width / 2, 140);
+    }
+}
+
+function overFolder() //Hitbox function
+{
+    return showingFolder &&
+    mouseX > width / 2 - folder.width / 2 &&
+    mouseX < width / 2 + folder.width / 2 &&
+    mouseY > height / 2 + bob - folder.height / 2 &&
+    mouseY < height / 2 + bob + folder.height / 2;
+}
+  if (showingFolder)
+    {
+        if (overFolder())          // only opens if the click lands on the folder
+        {
+            showingFolder = false;
+            openSound.currentTime = 0;
+            openSound.play();
+        }
+    }
+  else if (!manualPending)
+    {
+        manualPending = true;
+        nextChange = millis() + slideTime;
+    }
+
+function mousePressed() {
+if (showingFolder)
+    {
+        if (overFolder())          // only opens if the click lands on the folder
+        {
+            showingFolder = false;
+            openSound.currentTime = 0;
+            openSound.play();
+        }
+    }
+  else if (!manualPending)         // ignores clicks while a slide-out is running
+    {
+        manualPending = true;
+        nextChange = millis() + slideTime;
+    }
+}
+
+function keyPressed() {
+
+  if (key === "b" || key === "B")
+    {
+        showInstructions = true;
+    }
+  else if (key === "Shift")
+    {
+    // toggle's auto-cycle on and off
+    autoCycle = !autoCycle;
+    if (autoCycle)
+    {
+            showingFolder = false;
+            nextChange = millis() + random(2000, 4000); //radomizes the pictures shown when timer runs out
+            lastChange = -10000;   // so no slide-in plays when you first press Shift
+            nextChange = millis() + random(2000, 4000);
+    }
+    }
+    
+    else if (key === " ")
+    {
+    if (!showingFolder)
+        {
+            showingFolder = true;
+            autoCycle = false;
+            closeSound.currentTime = 0;
+            closeSound.play();
+    }
+  }
+}
+
+// choose a random picture, but never the same one twice in a row.
+function pickNext()
+{
+    let n;
+    do
+    {
+        n = floor(random(pictures.length));
+    }
+    
+    while (n === next && pictures.length > 1);
+    next = n;
+}
+
+function keyReleased() {
+  if (key === "b" || key === "B")
+    {
+        showInstructions = false;
+    }
+}
+
+function playK4(i) //K4 Sounds for the above code
+{
+    K4sounds[i].currentTime = 0;
+    K4sounds[i].play();
+}
+
+function drawScaled(img, x, y) //the "Image scaler" system
+{
+    let maxW = width * 0.5;    // biggest allowed width is half the canvas (500)
+    let maxH = height * 0.5;   // biggest allowed height is half the canvas (300)
+
+    //this is how much to shrink so it fits in the box; the 1 stands for "never enlarge"
+    let s = min(maxW / img.width, maxH / img.height, 1);
+
+    image(img, x, y, img.width * s, img.height * s);
+}
