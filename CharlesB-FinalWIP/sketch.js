@@ -123,7 +123,7 @@ function draw() {
   textSize(25);
   text("Causes & Costs", 125, 225);
   textSize(15.5)
-  text("Cause(s): N/A\nCost:Too Phaking Much\nN/A Railroad equipment was\ndamaged or destroyed.", 125, 275);
+  text("Cause(s): \nN/A\n\nCost:Too Phaking Much\n$N/A worth of Railroad equipment\nwas damaged or destroyed.", 125, 275);
 
   fill(255); //The Right most box: Inlcudes the death count and the severity that will be measured out of 10, not shown yet.
   rect(745, 200, 250);
@@ -131,7 +131,7 @@ function draw() {
   textSize(25);
   text("Deaths & Severity", 875, 225);
   textSize(15.5)
-  text("Severity: 0/10\nThe Reason: Nothing here is final.\nCasualties: My Phaking Sanity.", 875, 275);
+  text("Severity:\n0/10\n\nReason: Nothing here is final.\n\n(Known) Casualties:\n30k Previous Versions,\nAn Internet Router\nMy God Damn Saves.", 875, 275);
 
 
   // instructions, only while B is held
