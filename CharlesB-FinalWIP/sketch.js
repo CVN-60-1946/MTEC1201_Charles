@@ -1,3 +1,10 @@
+//Charles B.
+// 12/9/26
+//Railway Disaster Index W.I.P 1 & 2
+
+//Created to show what a railway disaster look like while showing the severity, casualties, costs, and other things that don't get mentioned.
+//It is a WIP so it's obviously not done yet.
+
 let folder;
 let pictures = []; //the brackets are like holding cells for the numbers assigned to the pictures, learned that through blind luck and some classic "f'ing around and finding out"
 //^ Best part is that it is super easy to expand
