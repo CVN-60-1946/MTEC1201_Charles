@@ -41,7 +41,7 @@ async function setup()
 
     openSound = new Audio("assets/page_open.mp3"); //loads the MP3 file from Assets, and ".play()" plays the audio.
     closeSound = new Audio("assets/folder_close.mp3"); 
-    //obtained audio from here: https://pixabay.com/sound-effects/search/page-turn/
+    //obtained all audio from here: https://pixabay.com/sound-effects/search/page-turn/, or freesounds.org
 
     steam = new Audio("assets/steam_hiss.mp3"); //Might get rid of this since it doesn't fit anymore
     steam.loop = true;   // repeats forever
