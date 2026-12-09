@@ -73,14 +73,16 @@ function draw() {
 
     let slideOffset = 0;
     let untilChange = nextChange - millis();
-    let sinceChange = millis() - lastChange;
+    let sinceChange = millis() - lastChange; //millis() - 10,000 since the lastChange is the timer of when the last swap occured
 
     if ((autoCycle || manualPending) && untilChange < slideTime)
         slideOffset = slideDirection * (1 - untilChange / slideTime) * width;  // "Zero = 1 times (1 minus Untiil Change divided by 400) times the width"
     else if (sinceChange < slideTime) //otherwise (if since change is less than slide time)
         slideOffset = inDirection * (1 - sinceChange / slideTime) * width;     // "Zero = 1 times (1 minuts sinceChange divided by 400) times width"
         
-    bob = sin(millis() / 600) * 8;   //Move the image up and down between -8 and +8 pixels on the Y axis on a timer.
+    bob = sin(millis() / 600) * 8;   //Move the image up and down between -8 and +8 pixels on the Y axis on a timer divided by 600, in radians by default.
+    //Cosine works too but tangent breaks it by shooting it downwards then reseting it, funny for a meme but pointless otherwise.
+    //without sin or cos, the image would just slowly drop until it hit the bottom of the image and reset back to it's og position.
     cursor(overFolder() ? HAND : ARROW); //Sets the cursor from an arrow to a hand when passing over the hitbox
 
     if (showingFolder)
@@ -103,10 +105,10 @@ function draw() {
   text("*Company Name here*", width / 2, height - 50); //This will change with each different Image since each accident isn't under the same company.
 
   fill(255);
-  rect(250, 40, 500, 35); //Railway Disaster Index nameplate
+  rect(250, 40, 500, 70); //Railway Disaster Index nameplate
   fill(0);
   textSize(25);
-  text("Railway Disaster Index", width / 2, 65);
+  text("Railway Disaster Index\n*Accident Name Here*", width / 2, 65);
 
   fill(255); //The Left most Box: This shall include the cause of the accident, and the cost of the damages if listed, not shown yet.
   rect(5, 200, 250);
