@@ -80,7 +80,7 @@ function draw() {
     else if (sinceChange < slideTime) //otherwise (if since change is less than slide time)
         slideOffset = inDirection * (1 - sinceChange / slideTime) * width;     // "Zero = 1 times (1 minuts sinceChange divided by 400) times width"
         
-    bob = sin(millis() / 600) * 8;   // moves between -8 and +8 pixels.
+    bob = sin(millis() / 600) * 8;   //Move the image up and down between -8 and +8 pixels on the Y axis on a timer.
     cursor(overFolder() ? HAND : ARROW); //Sets the cursor from an arrow to a hand when passing over the hitbox
 
     if (showingFolder)
