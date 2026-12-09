@@ -83,9 +83,10 @@ function draw() {
         
     bob = sin(millis() / 600) * 8;
     
-    //millis() gives a fast increase of ever increasing numbers,
+    //this seems a little hard, but let me explain it:
+    //millis() gives increasing numbers (in milliseconds, obvi) since the project was opened and went live,
     //600 controls the speed by dividing the increasing number by.. well, 600,
-    //sin takes the number given by millis()/600 and turns it into an endless wave,
+    //sine takes the number given by millis() / 600 and turns it into an endless and smooth wave,
     //and 8 sets the distance via pixels, in this case: -8 and +8 pixels.
     
     
