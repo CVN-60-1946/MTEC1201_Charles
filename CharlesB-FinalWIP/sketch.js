@@ -76,11 +76,11 @@ function draw() {
     let sinceChange = millis() - lastChange;
 
     if ((autoCycle || manualPending) && untilChange < slideTime)
-        slideOffset = slideDirection * (1 - untilChange / slideTime) * width;  // sliding out
-    else if (sinceChange < slideTime)
-        slideOffset = inDirection * (1 - sinceChange / slideTime) * width;     // sliding in
+        slideOffset = slideDirection * (1 - untilChange / slideTime) * width;  // "Zero = 1 times (1 minus Untiil Change divided by 400) times the width"
+    else if (sinceChange < slideTime) //otherwise (if since change is less than slide time)
+        slideOffset = inDirection * (1 - sinceChange / slideTime) * width;     // "Zero = 1 times (1 minuts sinceChange divided by 400) times width"
         
-    bob = sin(millis() / 600) * 8;   // gently moves between -8 and +8 pixels
+    bob = sin(millis() / 600) * 8;   // moves between -8 and +8 pixels.
     cursor(overFolder() ? HAND : ARROW); //Sets the cursor from an arrow to a hand when passing over the hitbox
 
     if (showingFolder)
@@ -110,9 +110,16 @@ function draw() {
 
   fill(255); //The Left most Box: This shall include the cause of the accident, and the cost of the damages if listed, not shown yet.
   rect(5, 200, 250)
+  fill(0);
+  textSize(25);
+  text("Causes & Costs", 125, 225);
 
   fill(255); //The Right most box: Inlcudes the death count and the severity that will be measured out of 10, not shown yet.
   rect(745, 200, 250);
+  fill(0);
+  textSize(25);
+  text("Deaths & Severity", 875, 225)
+
 
   // instructions, only while B is held
   if (showInstructions)
