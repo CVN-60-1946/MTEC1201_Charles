@@ -65,7 +65,7 @@ function draw() {
 
         openSound.currentTime = 0;
         openSound.play();
-        inDirection = -slideDirection;
+        inDirection = -slideDirection;  //side the new picture enters from is equal to the side the picture will leave toward: 1 = right, -1 = left 
         slideDirection = random([1, -1]);
         lastChange = millis();
         nextChange = millis() + random(2000, 4000);
@@ -75,12 +75,19 @@ function draw() {
     let untilChange = nextChange - millis();
     let sinceChange = millis() - lastChange; //millis() - 10,000 since the lastChange is the timer of when the last swap occured
 
-    if ((autoCycle || manualPending) && untilChange < slideTime)
+    if ((autoCycle || manualPending) && untilChange < slideTime) //If autocyle and manual pending are true, AND until the change timer is smaller than the slide time then,
         slideOffset = slideDirection * (1 - untilChange / slideTime) * width;  // "Zero = 1 times (1 minus Untiil Change divided by 400) times the width"
-    else if (sinceChange < slideTime) //otherwise (if since change is less than slide time)
+    else if (sinceChange < slideTime) //otherwise (if since change is less than slide time), then..
         slideOffset = inDirection * (1 - sinceChange / slideTime) * width;     // "Zero = 1 times (1 minuts sinceChange divided by 400) times width"
         
-    bob = sin(millis() / 600) * 8;   //Move the image up and down between -8 and +8 pixels on the Y axis on a timer divided by 600, in radians by default.
+    bob = sin(millis() / 600) * 8;
+    
+    //millis() gives a fast increase of ever increasing numbers,
+    //600 controls the speed by dividing the increasing number by.. well, 600,
+    //sin takes the number given by millis()/600 and turns it into an endless wave,
+    //and 8 sets the distance via pixels, in this case: -8 and +8 pixels.
+    
+    
     //Cosine works too but tangent breaks it by shooting it downwards then reseting it, funny for a meme but pointless otherwise.
     //without sin or cos, the image would just slowly drop until it hit the bottom of the image and reset back to it's og position.
     cursor(overFolder() ? HAND : ARROW); //Sets the cursor from an arrow to a hand when passing over the hitbox
