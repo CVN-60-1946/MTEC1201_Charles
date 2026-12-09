@@ -81,13 +81,13 @@ function draw() {
     else if (sinceChange < slideTime) //otherwise (if since change is less than slide time), then..
         slideOffset = inDirection * (1 - sinceChange / slideTime) * width;     // "Zero = 1 times (1 minuts sinceChange divided by 400) times width"
         
-    bob = sin(millis() / 600) * 8;
+    bob = sin(millis() / 900) * 4;
     
     //^this seems a little hard, but let me break it down barney style:
     //millis() gives increasing numbers (in milliseconds, obvi) since the project was opened and went live,
-    //600 controls the speed by dividing the increasing number by.. well, 600,
-    //sine takes the number given by millis() / 600 and turns it into an endless and smooth wave,
-    //and 8 sets the distance via pixels, in this case: -8 and +8 pixels.
+    //900 controls the speed by dividing the increasing number by.. well, 900,
+    //sine takes the number given by millis() / 900 and turns it into an endless and smooth wave,
+    //and 8 sets the distance via pixels, in this case: -4 and +4 pixels.
     //Cosine works too but tangent kinda breaks it by shooting it downwards then reseting it, funny for a meme but pointless otherwise.
     //without sin or cos, the image would just slowly drop until it hit the bottom of the image and reset back to it's og position eventually.
     
