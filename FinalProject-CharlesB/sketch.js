@@ -37,11 +37,11 @@ async function setup()
 
 
     for (let i = 0; i < 7; i++)
-    //let i = 0 is the starting point. It creates a counter called i and sets it to 0.
+    //let i = 0 is the starting point, It creates a counter called i and sets it to 0.
     //i < 7 is the question asked before every pass: "is i still less than 7?" If yes, the loop runs again. If no, it stops.
     //i++ is what happens after each pass. It adds 1 to i.
     {
-        info[i] = {
+        info[i] = { //The template for the information boxes to follow, each number is tied to a picture.
             title: "Accident Name Here",
             company: "Company Name Here",
             cause: "N/A",
@@ -53,27 +53,27 @@ async function setup()
     }
 
     info[0] = {
-        title: "K4 Pacific: Minor Damage",
+        title: "K4 Pacific: Minor Damage", //K4-bundle 1
         company: "Pennsylvania Railroad",
         cause: "Likely Wear and Tear.",
-        cost: "Most likely Thousands.",
+        cost: "Most likely Thousands of USD.",
         severity: "2",
         reason: "Lack of non-repairable\ndamage.",
         casualties: "A random CEO's wallet."
     };
 
     info[1] = {
-        title: "K4 Pacific: Stuck in Floodwater",
+        title: "K4 Pacific: Stuck in Floodwater", //K-4 Bundle 2
         company: "Pennsylvania Railroad",
         cause: "Either Influx of rain or\na nearby river overfilling.",
-        cost: "Most likely Thousands.",
-        severity: "4",
+        cost: "Most likely Hundred-Thousands of USD.",
+        severity: "3",
         reason: "The worst that'll happen\nis a cold.",
-        casualties: "N/A"
+        casualties: "None known/reported."
     };
 
     info[2] = {
-        title: "Big Bayou Canot Derailment(1993)",
+        title: "Big Bayou Canot Derailment(1993)", //Big Bayou Bundle
         company: "Amtrak",
         cause: "A barge hit the swing\nbridge and bent the\ntracks, so the train derailed while\npassing over it.",
         cost: "10-30 Million USD in 1993.",
@@ -83,7 +83,7 @@ async function setup()
     };
 
     info[3] = {
-        title: "Hinton Collision(1986)",
+        title: "Hinton Collision(1986)", //Hinton Bundle
         company: "Canadian National & VIA Rail",
         cause: "A freight train ran a\nred signal and hit a\npassenger train head-on.",
         cost: "Several Million Canadian Dollars\nNo Reliable Cost posted.",
@@ -93,7 +93,7 @@ async function setup()
     };
 
     info[4] = {
-        title: "Amagasaki Derailment(2005)",
+        title: "Amagasaki Derailment(2005)", //Amagasaki Bundle
         company: "JR West",
         cause: "A (7 minute) late train oversped\non a curve and hit an\napartment building while trying\nto make up for lost time.",
         cost: "$10-20 Billion Yen\n(90-180 Million USD)",
@@ -103,7 +103,7 @@ async function setup()
     };
 
     info[5] = {
-        title: "Washington Metro Collision(2009)",
+        title: "Washington Metro Collision(2009)", //Washington Metro Bundle
         company: "Washington Metro",
         cause: "A technical bug let an\nautomated train rear-end\nanother train.",
         cost: "$22.5 Million USD",
@@ -113,7 +113,7 @@ async function setup()
     };
 
     info[6] = {
-        title: "Chase, Maryland Collision(1987)",
+        title: "Chase, Maryland Collision(1987)", //Chase Maryland Bundle
         company: "Amtrak & Conrail",
         cause: "Amtrak hit Conrail\nlocomotives at high speed;\nConrail crew were smoking\nmarijuana on duty.",
         cost: "$10-20 Million USD in 2-26\n(in 1987, it would be lower)",
@@ -121,6 +121,8 @@ async function setup()
         reason: "Showcased the Dangers\nof drug usage(don't do it)",
         casualties: "16 Dead, 174 Injured."
     };
+
+    //I wanted to add 5 more bundles but i didn't because i wanted it to be small and compact.
 
     folder = await loadImage("assets/placeholder_folder.png"); //might get rid of this tbh
     pictures[0] = await loadImage("assets/K4_derailed.png"); //This and the "first" image are placeholders that will be replaced by other derailments
@@ -151,12 +153,12 @@ function draw() {
     {
         if (manualPending)
         {
-            next = (next + 1) % pictures.length;   // clicking goes in order
+            next = (next + 1) % pictures.length;   //clicking goes in order, done for simplicity as randomness doesn't work properly.
             manualPending = false;
         }
         else
         {
-            pickNext();                            // auto-cycle stays random
+            pickNext(); //auto-cycle stays random
         }
 
         openSound.currentTime = 0;
@@ -171,12 +173,12 @@ function draw() {
     let untilChange = nextChange - millis();
     let sinceChange = millis() - lastChange; //millis() - 10,000 since the lastChange is the timer of when the last swap occured
 
-        //SLIDE OUT: if autoCycle OR manualPending is on, and fewer than 400ms (slideTime) are left until the swap...
+        //how the slide out system acts like a conversation: if autoCycle or manualPending is on, and fewer than 400ms (slideTime) are left until the swap...
     if ((autoCycle || manualPending) && untilChange < slideTime)
         //slideDirection is 1 (right) or -1 (left). (1 - untilChange / slideTime) goes from 0 to 1 as the swap gets closer,
         //so the picture gets pushed from the center out to a full screen width away.
         slideOffset = slideDirection * (1 - untilChange / slideTime) * width;
-    //SLIDE IN: otherwise, if the swap happened less than 400ms ago...
+    //Same thing with the slide out, the slide in is like a conversation: otherwise, if the swap happened less than 400ms ago...
     else if (sinceChange < slideTime)
         //same idea but backwards: it starts a full width away on the OPPOSITE side and shrinks to 0 (centered).
         slideOffset = inDirection * (1 - sinceChange / slideTime) * width;
@@ -193,7 +195,7 @@ function draw() {
     //without sin or cos (a wave), the image would just slowly drop until it hit the bottom of the canvas.
     
     cursor(overFolder() ? HAND : ARROW); //Sets the cursor from an arrow to a hand when passing over the hitbox
-            // the "?" checks if the cursor went OVER the FOLDER's hitbox, if it did, then turn the arrow into a hand.
+    // the "?" checks if the cursor went OVER(the)FOLDER's hitbox, if it did, then turn the arrow into a hand.
     if (showingFolder)
     {
         image(folder, width / 2, height / 2 + bob); //If showing the folder, divide it's width by 2, divide its height by 2 and then add bobbing.
@@ -202,7 +204,7 @@ function draw() {
     {
         drawScaled(pictures[next], width / 2 + slideOffset, height / 2 + bob); //otherwise, draw the scaled image, divide its width by 2 and add 0, divide it's height by 2 and then add bobbing.
         //oh and the info boxes and stuff go here.
-        let d = info[next];   // d is the info for whichever picture is showing
+        let d = info[next];   // d is a nickname for data and it grabs the information bundle (up top) for whichever picture is showing.
 
         fill(255);
         rect(250, height - 72.5, 500, 30); //company box: This shows the name of the company or companies the accident happened under.
@@ -344,13 +346,13 @@ function keyReleased() {
 
 //the "Image scaler" system from a War on the Sea project called "The Battle for the Medditerranian" where the modder used a simiar system for their icons in game(since discontinued because he lost passion for it).
 //the notes below are what I Understand from it.
-function drawScaled(img, x, y) //drawScaled is a custom variable that I used for the images and the bobbing.
+function drawScaled(img, x, y) //drawScaled is a custom variable that I used for rescaling images into exactly half the canvas without breaking it.
 {
     let maxW = width * 0.5;    //the biggest allowed width is half the canvas on the x axis (500)
     let maxH = height * 0.5;   //the biggest allowed height is half the canvas on the y axis (300)
 
     //this is how much to shrink so it fits in the box, the 1 stands for "never enlarge" so that the image doesnt take up the whole screen.
     let s = min(maxW / img.width, maxH / img.height, 1);
-    //^ is saying "let s BE the minimum value when comparing these numbers(maximum width divided by image width, and the maximum height divided by image height, and never enlarge)."
+    //^ is saying "let s BE the minimum value when comparing these numbers(maximum width divided by image width, and the maximum height divided by image height, and never enlarge so it wont get squished)."
     image(img, x, y, img.width * s, img.height * s);
 }
