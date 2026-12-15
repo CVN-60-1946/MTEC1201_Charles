@@ -1,6 +1,6 @@
 //Charles B.
-// 12/9/26
-//Railway Disaster Index W.I.P 1 & 2
+// 12/15/26
+//Railway Disaster Index
 
 //Created to show what a railway disaster look like while showing the severity, casualties, costs, and other things that don't get mentioned.
 
