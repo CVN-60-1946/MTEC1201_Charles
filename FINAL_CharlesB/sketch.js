@@ -51,7 +51,7 @@ async function setup()
         info[i] = { //The template "Bundle" for the information boxes to follow, each number is tied to a picture by its respective number.
             title: "Accident Name Here",
             company: "Company Name Here",
-            cause: "N/A",
+            cause: "N/A", //dont go over like 25 or so characters (smol boxes)
             cost: "$N/A",
             severity: "0",
             reason: "N/A",
