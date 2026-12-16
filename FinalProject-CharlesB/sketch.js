@@ -214,7 +214,7 @@ function draw() {
         //"Severity:\n" + get info[bundle]severity rating + "/10\n\nReason: " + get info[bundle]reason + "\n\n(known) Casualties:\n" + get info[bundle]casualties.
     }
 
-    //Removed the Bobing due to explaination issues and frankly paranoia from last week.
+    //Removed the Bobing due to explaination issues.
 
   //instructions, only while B is held
   if (showInstructions)
