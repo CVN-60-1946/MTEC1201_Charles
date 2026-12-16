@@ -312,6 +312,6 @@ function keyReleased() {
 
 function drawScaled(img, x, y) //custom function
 {
-    let h = img.height * 500 / img.width; //keeps the image the same overall shape, but 500 wide (some pics got stretched, 100%)
+    let h = img.height * 500 / img.width; //the equation keeps the image 500 pixels wide (some pics got stretched, 100%)
     image(img, x, y, 500, h); //when making an image, keep the image at a width of 500 and a width of h.
 }
