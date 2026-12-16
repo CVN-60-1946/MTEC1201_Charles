@@ -68,22 +68,22 @@ async function setup()
     };
 
     info[1] = {
-        title: "K4 Pacific - Stuck in Floodwater", //K-4 Bundle 2
+        title: "K4 Pacific - Stuck in Floodwater(1936)", //K-4 Bundle 2
         company: "Pennsylvania Railroad",
-        cause: "Either Influx of rain or\na nearby river overfilling.",
+        cause: "Pittsburg had a\nmassive flood and it\ncaused cases like this.",
         cost: "Most likely\nHudred-Thousands of USD.",
-        severity: "3",
-        reason: "The worst that'll happen\nis a cold.",
-        casualties: "None known/reported."
+        severity: "6",
+        reason: "The worst flood in\n Pittsburghs history was\nthe cause.",
+        casualties: "None reported (on the train)."
     };
 
     info[2] = {
         title: "Big Bayou Canot Derailment(1993)", //Big Bayou Bundle
         company: "Amtrak",
-        cause: "A barge hit the swing\nbridge and bent the\ntracks, so the train derailed while\npassing over it.",
+        cause: "A barge hit the Big Bayou Canot\nswingbridge and bent the\ntracks, so the train derailed while\npassing over it at high speed.",
         cost: "10-30 Million USD in 1993.",
-        severity: "8",
-        reason: "Caused the change in\nTugboat policies\ngetting lost at night.",
+        severity: "8-9",
+        reason: "Caused the change in\nTugboat policies\n,getting lost at night.",
         casualties: "47 Dead, 103 Injured."
     };
 
@@ -122,7 +122,7 @@ async function setup()
         company: "Amtrak & Conrail",
         cause: "Amtrak hit Conrail\nlocomotives at high speed;\nConrail crew were smoking\nmarijuana on duty.",
         cost: "$10-20 Million USD in 2026\n(in 1987, it would be lower)",
-        severity: "10",
+        severity: "9",
         reason: "Showcased the Dangers\nof drugusage(dont do it)",
         casualties: "16 Dead, 174 Injured."
     };
