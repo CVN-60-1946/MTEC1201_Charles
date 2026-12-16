@@ -1,5 +1,5 @@
 //Charles B.
-// 12/15/26
+// 12/16/26
 //Railway Disaster Index
 
 //Created to show what a railway disaster look like while showing the severity, casualties, costs, and other things that don't get mentioned.
@@ -7,23 +7,19 @@
 let folder;
 let pictures = []; //the brackets are like holding cells for the numbers assigned to the pictures, learned that through blind luck and some classic "f'ing around and finding out"
 //^ Best part is that it is super easy to expand
-let showingFolder = true; // true = shows the placeholder folder png, false = show one of the picture's of the K4 in order instead of the folder
-let next = 0; // which picture will pull up on the next click.
+let showingFolder = true; // true = shows the folder, false = shows a picture and its info boxes
+let next = 0; //the number of the picture on screen (it changes when a swap happens)
 let openSound; //the sound of the opening of the file
 let closeSound; //the sound of the closing of the file
 
-let steam;  //steam looping sounds
+let steam;  //steam looping sounds (loaded but not used right now)
 let steamStarted = false;
 let autoCycle = false;   // shift toggles this
 let nextChange = 0;      // when the auto-cycle should switch pictures
-let slideTime = 400;       // how long each slide takes (milliseconds)
-let slideDirection = 1;    // side the picture will leave toward: 1 = right, -1 = left
-let inDirection = -1;      // side the new picture enters from
-let lastChange = -10000;   // timer of when the last swap happened
+let slideX = 0;   // how far the picture is pushed to the right (it shrinks back to 0)
 let desk; //The WorkDesk
 let showInstructions = false;
 
-let manualPending = false;   // true while a clicked picture is sliding out
 let bob = 0;
 
 let info = [];
@@ -66,7 +62,7 @@ async function setup()
         title: "K4 Pacific: Stuck in Floodwater", //K-4 Bundle 2
         company: "Pennsylvania Railroad",
         cause: "Either Influx of rain or\na nearby river overfilling.",
-        cost: "Most likely Hundred-Thousands of USD.",
+        cost: "Most likely\nHundred-Thousands of USD.",
         severity: "3",
         reason: "The worst that'll happen\nis a cold.",
         casualties: "None known/reported."
@@ -79,7 +75,7 @@ async function setup()
         cost: "10-30 Million USD in 1993.",
         severity: "8",
         reason: "Caused the change in\nTugboat policies and\ngetting lost at night.",
-        casualties: "47 Dead, 103 Injuried."
+        casualties: "47 Dead, 103 Injured."
     };
 
     info[3] = {
@@ -116,7 +112,7 @@ async function setup()
         title: "Chase, Maryland Collision(1987)", //Chase Maryland Bundle
         company: "Amtrak & Conrail",
         cause: "Amtrak hit Conrail\nlocomotives at high speed;\nConrail crew were smoking\nmarijuana on duty.",
-        cost: "$10-20 Million USD in 2-26\n(in 1987, it would be lower)",
+        cost: "$10-20 Million USD in 2026\n(in 1987, it would be lower)",
         severity: "10",
         reason: "Showcased the Dangers\nof drug usage(don't do it)",
         casualties: "16 Dead, 174 Injured."
@@ -142,46 +138,24 @@ async function setup()
 
     steam = new Audio("assets/steam_hiss.mp3"); //Might get rid of this since it doesn't fit anymore
     steam.loop = true;   // repeats forever
-    steam.volume = 0.2;  // 0 to 1, keeps it in the background
+    steam.volume = 0.1;  // 0 to 1, keeps it in the background
 }
 
 function draw() {
   image(desk, width / 2, height / 2, width, height);
   
-    // swap pictures when the timer runs out, or when a click's slide-out finishes
-    if ((autoCycle || manualPending) && millis() > nextChange)
+    // auto-cycle: when the timer runs out, show a random picture
+    if (autoCycle && millis() > nextChange)
     {
-        if (manualPending)
-        {
-            next = (next + 1) % pictures.length;   //clicking goes in order, done for simplicity as randomness doesn't work properly.
-            manualPending = false;
-        }
-        else
-        {
-            pickNext(); //auto-cycle stays random
-        }
-
-        openSound.currentTime = 0;
-        openSound.play();
-        inDirection = -slideDirection;  //side the new picture enters from is equal to the side the picture will leave toward: 1 = right, -1 = left 
-        slideDirection = random([1, -1]);
-        lastChange = millis();
+        pickNext();
         nextChange = millis() + random(2000, 4000);
     }
 
-    let slideOffset = 0;
-    let untilChange = nextChange - millis();
-    let sinceChange = millis() - lastChange; //millis() - 10,000 since the lastChange is the timer of when the last swap occured
-
-        //how the slide out system acts like a conversation: if autoCycle or manualPending is on, and fewer than 400ms (slideTime) are left until the swap...
-    if ((autoCycle || manualPending) && untilChange < slideTime)
-        //slideDirection is 1 (right) or -1 (left). (1 - untilChange / slideTime) goes from 0 to 1 as the swap gets closer,
-        //so the picture gets pushed from the center out to a full screen width away.
-        slideOffset = slideDirection * (1 - untilChange / slideTime) * width;
-    //Same thing with the slide out, the slide in is like a conversation: otherwise, if the swap happened less than 400ms ago...
-    else if (sinceChange < slideTime)
-        //same idea but backwards: it starts a full width away on the OPPOSITE side and shrinks to 0 (centered).
-        slideOffset = inDirection * (1 - sinceChange / slideTime) * width;
+    // the sliding rework: slideX shrinks by 30 every frame until it reaches the center
+    if (slideX > 0)
+    {
+        slideX = slideX - 30;
+    }
 
     bob = sin(millis() / 900) * 4;
     
@@ -192,17 +166,17 @@ function draw() {
     //and 4 sets the distance via pixels, in this case: -4 and +4 pixels.
     //cos() works too: it's the same wave, starting at the top of its swing instead of the middle.
     //tan() doesn't work: it shoots off toward huge positive and negative numbers, so the picture would fly off screen faster than the German airforce flying off the radar after the US bombed the airfields to hell.
-    //without sin or cos (a wave), the image would just slowly drop until it hit the bottom of the canvas.
+    //without sin or cos (a wave), or millis() / 900 * 4, the image would just slowly drop and never come back
     
     cursor(overFolder() ? HAND : ARROW); //Sets the cursor from an arrow to a hand when passing over the hitbox
-    // the "?" checks if the cursor went OVER(the)FOLDER's hitbox, if it did, then turn the arrow into a hand.
+    //overFolder() returns true or false, The "?" picks HAND if true, ARROW if false.
     if (showingFolder)
     {
-        image(folder, width / 2, height / 2 + bob); //If showing the folder, divide it's width by 2, divide its height by 2 and then add bobbing.
+        image(folder, width / 2, height / 2 + bob); //draws the folder at the center of the canvas, moved up/down by the bob
     }
     else
     {
-        drawScaled(pictures[next], width / 2 + slideOffset, height / 2 + bob); //otherwise, draw the scaled image, divide its width by 2 and add 0, divide it's height by 2 and then add bobbing.
+        drawScaled(pictures[next], width / 2 + slideX, height / 2 + bob); //Same center spot, shifted right by slideX (0 when not sliding)
         //oh and the info boxes and stuff go here.
         let d = info[next];   // d is a nickname for data and it grabs the information bundle (up top) for whichever picture is showing.
 
@@ -235,7 +209,7 @@ function draw() {
         text("Severity:\n" + d.severity + "/10\n\nReason: " + d.reason + "\n\n(Known) Casualties:\n" + d.casualties, 875, 275);
     }
 
-  // instructions, only while B is held
+  //instructions, only while B is held
   if (showInstructions)
     {
         fill(0, 0, 0, 200);   //a dark yet slightly see-through box
@@ -243,7 +217,7 @@ function draw() {
 
         fill(255);
         textSize(15);
-        text("Railway Disaster Index\n\nCLICK the folder open a railway disaster\nSPACE to close the picture\nSHIFT to turn auto-cycle on/off\n\nSEVERITY SCALING:\n1-3 = Minor accidents\n4-6 = Moderate Accidents\n7-9 = Borderline National Tragedies\n10 = National/International Tragedies.", width / 2, 140);
+        text("Railway Disaster Index\n\nCLICK the folder to open a railway disaster\nCLICK again to go to the next one\nSPACE to close the picture\nSHIFT to turn auto-cycle on/off\n\nSEVERITY SCALING:\n1-3 = Minor accidents\n4-6 = Moderate Accidents\n7-9 = Borderline National Tragedies\n10 = National/International Tragedies.", width / 2, 140);
     
     }
 
@@ -251,6 +225,15 @@ function draw() {
   textSize(25);
   text("Hold B for instructions", width / 2, height - 20);
 
+}
+
+// shows picture number n, plays the page sound, and starts the slide-in
+function changeTo(n)
+{
+    next = n;
+    slideX = 600;   // start 600 pixels to the right; draw() moves it back to 0
+    openSound.currentTime = 0;
+    openSound.play();
 }
 
 function overFolder() //Hitbox function, we've done this before.
@@ -261,20 +244,6 @@ function overFolder() //Hitbox function, we've done this before.
     mouseY > height / 2 + bob - folder.height / 2 &&
     mouseY < height / 2 + bob + folder.height / 2;
 }
-  if (showingFolder)
-    {
-        if (overFolder())          // only opens if the click lands on the folder
-        {
-            showingFolder = false;
-            openSound.currentTime = 0;
-            openSound.play();
-        }
-    }
-  else if (!manualPending) //Otherwise...
-    {
-        manualPending = true; //set manual pending to true and
-        nextChange = millis() + slideTime; //nextChange will now be equal to millis() + 400.
-    }
 
 function mousePressed() {
 if (showingFolder)
@@ -286,10 +255,9 @@ if (showingFolder)
             openSound.play();
         }
     }
-  else if (!manualPending)         // ignores clicks while a slide-out is running
+   else
     {
-        manualPending = true;
-        nextChange = millis() + slideTime;
+        changeTo((next + 1) % pictures.length);   // clicking goes in order; % wraps back to 0 after the last one
     }
 }
 
@@ -305,10 +273,8 @@ function keyPressed() {
     autoCycle = !autoCycle;
     if (autoCycle)
     {
-            showingFolder = false;
-            nextChange = millis() + random(2000, 4000); //radomizes the pictures shown when timer runs out
-            lastChange = -10000;   // so no slide-in plays when you first press Shift
-            nextChange = millis() + random(2000, 4000);
+        showingFolder = false;
+        nextChange = millis() + random(2000, 4000); //the first auto swap happens 2 to 4 seconds from now. this line was repeated twice in the original
     }
     }
     
@@ -325,16 +291,14 @@ function keyPressed() {
 }
 
 // choose a random picture, but never the same one twice in a row.
-function pickNext()
+function pickNext()   //this was a second function named changeTo, which broke the whole sketch
 {
-    let n;
-    do
+    let n = floor(random(pictures.length));
+    if (n === next)
     {
-        n = floor(random(pictures.length));
-    }
-    
-    while (n === next && pictures.length > 1);
-    next = n;
+        n = (n + 1) % pictures.length;   // same picture? then use the one after it
+    } //the % wraps it up like a torttila style torttila chip... wait a minute.
+    changeTo(n);
 }
 
 function keyReleased() {
@@ -346,13 +310,8 @@ function keyReleased() {
 
 //the "Image scaler" system from a War on the Sea project called "The Battle for the Medditerranian" where the modder used a simiar system for their icons in game(since discontinued because he lost passion for it).
 //the notes below are what I Understand from it.
-function drawScaled(img, x, y) //drawScaled is a custom variable that I used for rescaling images into exactly half the canvas without breaking it.
+function drawScaled(img, x, y)
 {
-    let maxW = width * 0.5;    //the biggest allowed width is half the canvas on the x axis (500)
-    let maxH = height * 0.5;   //the biggest allowed height is half the canvas on the y axis (300)
-
-    //this is how much to shrink so it fits in the box, the 1 stands for "never enlarge" so that the image doesnt take up the whole screen.
-    let s = min(maxW / img.width, maxH / img.height, 1);
-    //^ is saying "let s BE the minimum value when comparing these numbers(maximum width divided by image width, and the maximum height divided by image height, and never enlarge so it wont get squished)."
-    image(img, x, y, img.width * s, img.height * s);
+    let h = img.height * 500 / img.width;   // same shape, but 500 wide
+    image(img, x, y, 500, h);
 }
