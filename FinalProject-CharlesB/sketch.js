@@ -1,27 +1,32 @@
-//Charles B.
-//12/16/26
-//Railway Disaster Index
+/*
+Charles B.
+Railway Disaster Index
+You can view up to 6 railway disasters and see what thy cost in money and human lives/injury.
+*/
 
-//Created to show what a railway disaster look like while showing the severity, casualties, costs, and other things that don't get mentioned.
-//I made as many notes as I could since our proffessor said to let the code do the talking, like a conversation, so heres hoping it's understandable to you.
+//NOTE: I made as many code notes as I could since our proffessor said to let the code do the talking, like a conversation, so heres hoping it's understandable to you.
 
 let folder;
 let pictures = []; //the brackets are like holding cells for the numbers assigned to the pictures, learned that through blind luck and some classic "f'ing around and finding out"
 //^ Best part is that it is super easy to expand
-let showingFolder = true; // true = shows the folder, false = shows a picture and its info boxes
+let info = [];
+
+let steam;  //steam looping sounds (loaded but not used right now)
+let steamStarted = false;
+
 let next = 0; //the number of the picture on screen (it changes when a swap happens)
 let openSound; //the sound of the opening of the file
 let closeSound; //the sound of the closing of the file
 
-let steam;  //steam looping sounds (loaded but not used right now)
-let steamStarted = false;
+let showingFolder = true; // true = shows the folder, false = shows a picture and its info boxes
+
+let showInstructions = false;  //Instructions
 let autoCycle = false; //shift toggles this
 let nextChange = 0; //when the auto-cycle should switch pictures
+
 let slideX = 0; //how far the picture is pushed to the right (it shrinks back to 0)
 let desk; //The WorkDesk
-let showInstructions = false;
 
-let info = [];
 
 async function setup()
 {
