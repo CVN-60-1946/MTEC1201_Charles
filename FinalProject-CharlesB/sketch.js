@@ -1,9 +1,9 @@
 //Charles B.
-// 12/16/26
+//12/16/26
 //Railway Disaster Index
 
 //Created to show what a railway disaster look like while showing the severity, casualties, costs, and other things that don't get mentioned.
-//I made as many notes as I could since i both don't like explaining stuff in depth and our proffessor said to let the code do the talking, like a conversation.
+//I made as many notes as I could since our proffessor said to let the code do the talking, like a conversation, so heres hoping it's understandable to you.
 
 let folder;
 let pictures = []; //the brackets are like holding cells for the numbers assigned to the pictures, learned that through blind luck and some classic "f'ing around and finding out"
@@ -30,16 +30,20 @@ async function setup()
     imageMode(CENTER);
     textAlign(CENTER);
 
+    //For Loop, instead of using it to draw verticle lines (session 9)
+    // I used it for information sotrage by assigning numbers into i < variable (kinda like session 10-2).
 
-    for (let i = 0; i < 7; i++) //For Loop, instead of using it to draw verticle lines (session 9), I used it for information sotrage(kinda like session 10-2).
     //let i = 0 is the starting point, It creates a counter called i and sets it to 0.
     //i < 7 is the question asked before every pass: "is i still less than 7?" If yes, the loop runs again. If no, it stops.
     //i++ is what happens after each pass. It adds 1 to i.
 
-    //As you can see below, each i is assigned a number from 0 to seven and when i = 1-7,
+    // As you can see below in info, each i is assigned a number from 0 to seven (in order) and when i = 1-7...
     // the D = info[next] command near the middle pulls the info-box assigned to that number and uses it in the assigned picture.
+
+    for (let i = 0; i < 7; i++)
+    
     {
-        info[i] = { //The template for the information boxes to follow, each number is tied to a picture.
+        info[i] = { //The template "Bundle" for the information boxes to follow, each number is tied to a picture by its respective number.
             title: "Accident Name Here",
             company: "Company Name Here",
             cause: "N/A",
@@ -51,9 +55,9 @@ async function setup()
     }
 
     info[0] = {
-        title: "K4 Pacific: Minor Damage", //K4-bundle 1
+        title: "K4 Pacific - Minor Damage", //K4-bundle 1
         company: "Pennsylvania Railroad",
-        cause: "Likely Wear and Tear.",
+        cause: "Likely a Minor Derailment\nor planned scraping.",
         cost: "Most likely Thousands of USD.",
         severity: "2",
         reason: "Lack of non-repairable\ndamage.",
@@ -61,7 +65,7 @@ async function setup()
     };
 
     info[1] = {
-        title: "K4 Pacific: Stuck in Floodwater", //K-4 Bundle 2
+        title: "K4 Pacific - Stuck in Floodwater", //K-4 Bundle 2
         company: "Pennsylvania Railroad",
         cause: "Either Influx of rain or\na nearby river overfilling.",
         cost: "Most likely\nHudred-Thousands of USD.",
@@ -96,7 +100,7 @@ async function setup()
         cause: "A (7 minute) late train oversped\non a curve and hit an\napartment building while trying\nto make up for lost time.",
         cost: "$10-20 Billion Yen\n(90-180 Million USD)",
         severity: "10",
-        reason: "Showed the dangers of\noverspeeding with trains\nin Japanese work culture.",
+        reason: "Showed the dangers of\noverspeding with trains\nin Japanese work culture.",
         casualties: "107 Dead, 562 Injured."
     };
 
@@ -123,7 +127,7 @@ async function setup()
     //I wanted to add 5 more bundles but i didn't because i wanted it to be small and compact.
 
     folder = await loadImage("assets/placeholder_folder.png"); //might get rid of this tbh
-    pictures[0] = await loadImage("assets/K4_derailed.png"); //This and the "first" image are placeholders that will be replaced by other derailments
+    pictures[0] = await loadImage("assets/K4_derailed.png"); //Only remnants of the midterm, of which i used the basis of.
     pictures[1] = await loadImage("assets/K4_Flooded.png");
 
     pictures[2] = await loadImage("assets/Big_Bayou.png");  //NUTSHELL: An Amtrak passenger train was delayed and a tugboat pushing a barge accidentally hit the Big Bayou canot swingbridge and bent the tracks, causing the train to derail.
@@ -131,7 +135,7 @@ async function setup()
     pictures[4] = await loadImage("assets/Amagasaki_Derail.png"); //NUTSHELL: A Japanese passenger train was running a few minutes late when it oversped on a curve and collided into an apartment complex.
     pictures[5] = await loadImage("assets/Washington_DC_Collision.png"); //NUTSHELL: An AI Controlled metro rear-ended a human controlled metro due to a technical bug.
     pictures[6] = await loadImage("assets/Chase_Maryland.png"); //NUTSHELL: An Amtrak passenger train rear-ended ConRail locomotives at high speed because the ConRail crew were stoned on marijuana.
-    desk = await loadImage("assets/Workdesk.png");
+    desk = await loadImage("assets/Workdesk.png"); //NUTSHELL: Something something deskanator 2000.
     textSize(20);
 
     openSound = new Audio("assets/page_open.mp3"); //loads the MP3 file from Assets, and ".play()" plays the audio.
@@ -139,28 +143,30 @@ async function setup()
     //obtained all audio from here: https://pixabay.com/sound-effects/search/page-turn/, or freesounds.org
 
     steam = new Audio("assets/steam_hiss.mp3"); //Might get rid of this since it doesn't fit anymore
-    steam.loop = true;   // repeats forever
-    steam.volume = 0.1;  // 0 to 1, keeps it in the background
+    steam.loop = true;   // repeats forever (forgot to code a function to stop it)
+    steam.volume = 0.1;  // 0 to 1, keeps it in the background (but at a low volume)
 }
 
 function draw() {
-  image(desk, width / 2, height / 2, width, height);
+  image(desk, width / 2, height / 2, width, height); //draw the desk as the background
   
-    // when the timer runs out, pick a random picture next
-    if (autoCycle && millis() > nextChange)
+    
+    if (autoCycle && millis() > nextChange) // when the timer runs out...
     {
         pickNext();
-        nextChange = millis() + random(2000, 4000);
+        nextChange = millis() + random(2000, 4000); //pick a random picture next
     }
 
-    // the sliding rework (original had 7 variables and would've been a bitch to explain): slideX subtracts by 30 until it reaches the center, once it hit zero, it will stay put.
+    // the sliding rework (original had 7 variables and would've been a bitch to explain so...)
+    // slideX subtracts by 30 until it reaches the center, once it hit zero, it will stay put.
     if (slideX > 0)
     {
         slideX = slideX - 30;
     }
     
     cursor(overFolder() ? HAND : ARROW); //Sets the cursor from an arrow to a hand when passing over the hitbox
-    //overFolder() returns true or false, The "?" picks HAND if true, ARROW if false.
+    // overFolder() returns true or false, love bullyanns
+    // The ? picks the Hand if it's TRUE the cursor IS over the hitbox, or FALSE if the Arrow isn't over the hitbox.
     if (showingFolder)
     {
         image(folder, width / 2, height / 2); //draws the folder at the center of the canvas.
@@ -169,7 +175,7 @@ function draw() {
     {
         drawScaled(pictures[next], width / 2 + slideX, height / 2); //Starts on the right side of the screen and moved to the right by slideX (0 when not sliding)
         //oh and the info boxes and stuff go here.
-        let d = info[next];   // d is a nickname for data and it steals(grabs) the information bundle (up top) for whichever picture is showing.
+        let d = info[next]; // d is a nickname for data and it steals(grabs) the information bundle (up top) for whichever picture is showing.
         
         fill(255);
         rect(250, height - 72.5, 500, 30); //company box: This shows the name of the company or companies the accident happened under.
@@ -199,17 +205,18 @@ function draw() {
         text("Deaths & Severity", 875, 225);
         textSize(15.5);
         text("Severity:\n" + d.severity + "/10\n\nReason: " + d.reason + "\n\n(Known) Casualties:\n" + d.casualties, 875, 275);
-        //Since our proffessor said coding is like a conversation, I tried this sentence.
-        //
+        //Since our proffessor said coding is like a conversation, I tried this sentence that reads like this...
+        //"Severity:\n" + get info[bundle]severity rating + "/10\n\nReason: " + get info[bundle]reason + "\n\n(known) Casualties:\n" + get info[bundle]casualties.
     }
+
+    //Removed the Bobing due to explaination issues and frankly paranoia from last week.
 
   //instructions, only while B is held
   if (showInstructions)
     {
-        fill(0, 0, 0, 200);   //a dark yet slightly see-through box
-        rect(width / 2 - 300, 100, 600, 250, 15);
-
-        fill(255);
+        fill(0, 0, 0, 200);   // dark yet slightly-
+        rect(width / 2 - 300, 100, 600, 250, 15); //-see-through box
+        fill(255); //text color
         textSize(15);
         text("Railway Disaster Index\n\nCLICK the folder to open a railway disaster\nCLICK again to go to the next one\nSPACE to close the picture\nSHIFT to turn auto-cycle on/off\n\nSEVERITY SCALING:\n1-3 = Minor accidents\n4-6 = Moderate Accidents\n7-9 = Borderline National Tragedies\n10 = National/International Tragedies.", width / 2, 140);
     
@@ -225,7 +232,7 @@ function draw() {
 function changeTo(n)
 {
     next = n;
-    slideX = 600;   // pops in 600 pixels to the right; draw() drags it back to 0 like a battered army
+    slideX = 600; // pops in 600 pixels to the right; draw() drags it back to 0 like a battered army
     openSound.currentTime = 0;
     openSound.play();
 }
@@ -287,13 +294,13 @@ function pickNext()   //this was a function which broke the whole sketch on a di
 {
     let n = floor(random(pictures.length)); //"pick a random number between 0 and the last picture number and store it a the n variable."
     // pictures.length is how many pictures i have, so 7
-    // gives a random decimal from 0 but not hitting 7 (0 to 6)
-    // floor, cuts the decimal off and rounds down to the nearest integer value
+    // Random gives a random decimal from 0 but not hitting 7 (0 to 6)
+    // floor, cuts off the decimal random generated and rounds down to the nearest integer value.
     // let n, stores that value and makes it n.
     if (n === next)
     {
         n = (n + 1) % pictures.length;   // same picture? then use the one after it
-    } //the % wraps it back to zero once it hits the highest number like a torttila style torttila chip... wait a minute.
+    } //the % wraps it back to zero once it hits the highest number like a torttila style torttila chip.
     changeTo(n);
 }
 
@@ -304,10 +311,10 @@ function keyReleased() {
     }
 }
 
-//the "Image scaler" system from a War on the Sea project called "The Battle for the Medditerranian" where the modder used a simiar system for their icons in game(since discontinued because he lost passion for it).
+//the "Image scaler" system from a War on the Sea project called "The Battle for the Medditerranian" where the modder used a simiar system for their icons in game.
 
 function drawScaled(img, x, y) //custom function
 {
     let h = img.height * 500 / img.width; //keeps the image the same overall shape, but 500 wide (some pics got stretched, 100%)
-    image(img, x, y, 500, h); //keep the image at a width of 500 and a width of h.
+    image(img, x, y, 500, h); //when making an image, keep the image at a width of 500 and a width of h.
 }
