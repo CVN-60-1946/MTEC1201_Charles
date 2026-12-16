@@ -133,7 +133,7 @@ async function setup()
 
     folder = await loadImage("assets/placeholder_folder.png"); //might get rid of this tbh
     pictures[0] = await loadImage("assets/K4_derailed.png"); //Only remnants of the midterm, of which i used the basis of.
-    pictures[1] = await loadImage("assets/K4_Flooded.png");
+    pictures[1] = await loadImage("assets/K4_Flooded.png"); //Only remnants of the midterm, of which i used the basis of.
 
     pictures[2] = await loadImage("assets/Big_Bayou.png");  //NUTSHELL: An Amtrak passenger train was delayed and a tugboat pushing a barge accidentally hit the Big Bayou canot swingbridge and bent the tracks, causing the train to derail.
     pictures[3] = await loadImage("assets/Hinton_Collision.png"); //NUTSHELL: A Canadian National overran a red signal and head on collided with a VIA Rail passenger train.
