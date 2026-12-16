@@ -100,7 +100,7 @@ async function setup()
     info[4] = {
         title: "Amagasaki Derailment(2005)", //Amagasaki Bundle
         company: "JR West",
-        cause: "A (7 minute) late train oversped\non a curve and hit an\napartment building while trying\nto make up for lost time.",
+        cause: "A (7 minute) late train overspeed\non a curve and hit an\napartment building while trying\nto make up for lost time.",
         cost: "$10-20 Billion Yen\n(90-180 Million USD)",
         severity: "10",
         reason: "Showed the dangers of\noverspeding with trains\nin Japanese work culture.",
