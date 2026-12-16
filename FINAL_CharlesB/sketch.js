@@ -3,7 +3,7 @@ Charles B.
 Railway Disaster Index
 You can view up to 6 railway disasters and see what thy cost in money and human lives/injury.
 */
-
+//(fucking around and finding out gives you results bro trust!)
 //NOTE: I made as many code notes as I could since our proffessor said to let the code do the talking, like a conversation, so heres hoping it's good.
 
 let folder;
@@ -169,8 +169,9 @@ function draw() {
         slideX = slideX - 30;
     }
     
-    cursor(overFolder() ? HAND : ARROW); //Sets the cursor from an arrow to a hand when passing over the hitbox
-    // overFolder() returns true or false, love bullyanns
+    cursor(overFolder() ? HAND : ARROW);
+    // Sets the cursor from an arrow to a hand when passing over the hitbox
+    // overFolder() returns a true or false value, gotta love bullyanns
     // The ? picks the Hand if it's TRUE the cursor IS over the hitbox, or FALSE if the Arrow isn't over the hitbox.
     if (showingFolder)
     {
