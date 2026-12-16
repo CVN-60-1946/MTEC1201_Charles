@@ -240,7 +240,7 @@ function changeTo(n)
 function overFolder() //Hitbox function, we've done this before (session 09-06).
 {
     return showingFolder &&
-    mouseX > width / 2 - folder.width / 2 &&
+    mouseX > width / 2 - folder.width / 2 && //hitbox around the folder
     mouseX < width / 2 + folder.width / 2;
 }
 
@@ -249,14 +249,14 @@ if (showingFolder)
     {
         if (overFolder()) // only opens if the click lands on the folder
         {
-            showingFolder = false;
+            showingFolder = false; 
             openSound.currentTime = 0;
             openSound.play();
         }
     }
    else
     {
-        changeTo((next + 1) % pictures.length);   // clicking goes in order; % wraps back to 0 after the last picture is done
+        changeTo((next + 1) % pictures.length); // clicking goes in order; % wraps back to 0 after the last picture is done
     }
 }
 
@@ -290,16 +290,16 @@ function keyPressed() {
 }
 
 // choose a random picture, but never the same one twice in a row. (https://p5js.org/reference/p5/floor/)
-function pickNext()   //this was a function which broke the whole sketch on a different WIP version
+function pickNext() //this was a function which broke the whole sketch on a broken WIP version
 {
-    let n = floor(random(pictures.length)); //"pick a random number between 0 and the last picture number and store it a the n variable."
+    let n = floor(random(pictures.length)); //"pick a random number between 0 and the last picture number and store it a the 'n' variable."
     // pictures.length is how many pictures i have, so 7
     // Random gives a random decimal from 0 but not hitting 7 (0 to 6)
     // floor, cuts off the decimal random generated and rounds down to the nearest integer value.
     // let n, stores that value and makes it n.
-    if (n === next)
+    if (n === next) 
     {
-        n = (n + 1) % pictures.length;   // same picture? then use the one after it
+        n = (n + 1) % pictures.length; // same picture? then use the one after it
     } //the % wraps it back to zero once it hits the highest number like a torttila style torttila chip.
     changeTo(n);
 }
