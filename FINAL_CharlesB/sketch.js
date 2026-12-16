@@ -98,7 +98,7 @@ async function setup()
     };
 
     info[4] = {
-        title: "Amigasaki Derailment(2005)", //Amigasaki Bundle
+        title: "Amagasaki Derailment(2005)", //Amagasaki Bundle
         company: "JR West",
         cause: "A (7 minute) late train oversped\non a curve and hit an\napartment building while trying\nto make up for lost time.",
         cost: "$10-20 Billion Yen\n(90-180 Million USD)",
