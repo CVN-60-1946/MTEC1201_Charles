@@ -317,8 +317,6 @@ function keyReleased() {
     }
 }
 
-//the "Image scaler" system from a War on the Sea project called "The Battle for the Medditerranian" where the modder used a simiar system for their icons in game.
-
 function drawScaled(img, x, y) //custom function
 {
     let h = img.height * 500 / img.width; //keeps the image the same overall shape, but 500 wide (some pics got stretched, 100%)
