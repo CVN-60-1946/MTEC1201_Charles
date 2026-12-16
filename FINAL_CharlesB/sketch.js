@@ -262,7 +262,7 @@ if (showingFolder)
     }
    else
     {
-        changeTo((next + 1) % pictures.length); // clicking goes in order; % wraps back to pictures=[0] after the last picture is done
+        changeTo((next + 1) % pictures.length); // clicking goes in order; % wraps back to pictures=[0] after the last picture is clicked.
     }
 }
 
