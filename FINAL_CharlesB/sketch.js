@@ -4,7 +4,7 @@ Railway Disaster Index
 You can view up to 6 railway disasters and see what thy cost in money and human lives/injury.
 */
 
-//(fucking around and finding out gives you results bro trust!)
+//(messing around and finding out gives you results bro trust!)
 //NOTE: I made as many code notes as I could since our proffessor said to let the code do the talking, like a conversation, so heres hoping it's good.
 
 let folder;
