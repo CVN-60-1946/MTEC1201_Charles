@@ -151,7 +151,7 @@ function draw() {
         nextChange = millis() + random(2000, 4000);
     }
 
-    // the sliding rework: slideX shrinks by 30 every frame until it reaches the center
+    // the sliding rework: slideX shrinks by 30 every frame until it reaches the center, once it hit zero, it will stay put (bobbing doesnt count)
     if (slideX > 0)
     {
         slideX = slideX - 30;
